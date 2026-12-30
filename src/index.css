@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Brand Palette: Warm Ivory Canvas, Charcoal Ink, Subtle Turquoise Accent */
+  --color-canvas: #FAF8F4;
+  --color-ivory: #F3EFE7;
+  --color-surface: #FFFFFF;
+  --color-border-warm: #E5E0D5;
+  --color-ink: #1F2421;
+  --color-ink-secondary: #4A514D;
+  --color-ink-muted: #666E6A;
+  --color-turquoise: #0D7F7C;
+  --color-turquoise-hover: #0A6664;
+  --color-turquoise-soft: #E8F4F3;
+  --color-turquoise-line: #B8DDD9;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-turquoise);
+    outline-offset: 2px;
+  }
+}
+
+/* Smooth compositor-only arrival animations */
+@keyframes fadeUpSoft {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUpSoft 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-up-delay {
+  animation: fadeUpSoft 0.65s cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+.animate-fade-up-delay-2 {
+  animation: fadeUpSoft 0.65s cubic-bezier(0.16, 1, 0.3, 1) 220ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  .animate-fade-up-delay,
+  .animate-fade-up-delay-2 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

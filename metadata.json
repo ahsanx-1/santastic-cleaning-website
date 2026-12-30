@@ -1,0 +1,6 @@
+{
+  "name": "Santastic Cleaning Services",
+  "description": "Family-owned cleaning service in Fort Worth, Texas specializing in non-toxic regular, deep, move-in/move-out, commercial, and home organization services.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
